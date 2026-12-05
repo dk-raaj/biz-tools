@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickBizCalc — Free Business, Finance &amp; Marketing Calculators</title>
+  <meta name="description" content="11+ free online business calculators and generators for US/UK founders, e-commerce sellers, and marketers. Profit margin, Stripe/PayPal fees, ROAS, VAT, Loan EMI, and PDF Invoice tools.">
+  <link rel="canonical" href="https://biz.alltypesmarttool.com/">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f766e">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
+      --sidebar: #0f172a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    aside { width: 255px; background: var(--sidebar); color: #f8fafc; padding: 24px 16px; display: flex; flex-direction: column; justify-content: space-between; position: fixed; top: 0; bottom: 0; left: 0; overflow-y: auto; z-index: 50; }
+    .brand { font-size: 1.4rem; font-weight: 800; color: #2dd4bf; text-decoration: none; display: block; margin-bottom: 6px; }
+    .brand span { color: #ffffff; }
+    .owner-tag { font-size: 0.75rem; color: #94a3b8; margin-bottom: 24px; display: block; }
+    .nav-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin: 16px 0 8px 10px; font-weight: 700; }
+    .side-link { display: block; padding: 10px 12px; color: #cbd5e1; text-decoration: none; border-radius: 8px; font-size: 0.9rem; margin-bottom: 4px; cursor: pointer; transition: 0.15s; }
+    .side-link:hover, .side-link.active { background: #1e293b; color: #2dd4bf; font-weight: 600; }
+
+    /* Main Content */
+    .main-wrap { margin-left: 255px; flex: 1; display: flex; flex-direction: column; }
+    .topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 40; }
+    .search-input { width: 320px; max-width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.92rem; outline: none; }
+    .search-input:focus { border-color: var(--primary); }
+    .install-btn { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    .install-btn:hover { background: var(--primary-dark); }
+
+    .content { padding: 28px; max-width: 1180px; width: 100%; margin: 0 auto; flex: 1; }
+    .banner { background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%); color: #fff; padding: 28px; border-radius: 14px; margin-bottom: 24px; }
+    .banner h1 { font-size: 1.85rem; margin-bottom: 8px; }
+    .banner p { opacity: 0.92; font-size: 0.98rem; max-width: 680px; }
+
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .pill { padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--card); font-size: 0.85rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .pill.active, .pill:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s; }
+    .card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 10px 20px rgba(15,23,42,0.06); }
+    .badge { display: inline-block; background: var(--primary-light); color: var(--primary); font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; width: fit-content; border: 1px solid #ccfbf1; }
+    .card h2 { font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+    .go { color: var(--primary); font-weight: 600; font-size: 0.88rem; }
+
+    /* Custom App Modal & Legal */
+    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 26px; margin-bottom: 24px; }
+    .panel.active { display: block; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 14px 0; }
+    input.field { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 8px; }
+
+    footer { background: var(--card); border-top: 1px solid var(--border); padding: 22px 28px; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    footer a { color: var(--primary); text-decoration: none; margin: 0 10px; cursor: pointer; }
+
+    @media (max-width: 820px) {
+      aside { position: static; width: 100%; }
+      body { flex-direction: column; }
+      .main-wrap { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div>
+      <a href="index.html" class="brand">QuickBiz<span>Calc</span></a>
+      <span class="owner-tag">By Rajput Dushyant</span>
+      <div class="nav-label">Dashboard</div>
+      <a class="side-link active" onclick="showMain()">All 11 Business Tools</a>
+      <a class="side-link" onclick="togglePanel('builderPanel')">+ Create Custom App</a>
+      <div class="nav-label">Top Calculators</div>
+      <a href="profit-margin-calculator.html" class="side-link">Profit Margin &amp; Markup</a>
+      <a href="stripe-paypal-fee-calculator.html" class="side-link">Stripe &amp; PayPal Fees</a>
+      <a href="roas-cpc-calculator.html" class="side-link">ROAS &amp; Ad Campaign</a>
+      <a href="vat-sales-tax-calculator.html" class="side-link">US Sales Tax &amp; VAT</a>
+      <a href="loan-emi-calculator.html" class="side-link">Business Loan &amp; EMI</a>
+      <a href="invoice-generator.html" class="side-link">Free PDF Invoice</a>
+    </div>
+    <div style="font-size:0.78rem; color:#64748b; padding:10px;">100% Free &bull; No Sign-Up</div>
+  </aside>
+
+  <div class="main-wrap">
+    <div class="topbar">
+      <input type="text" id="searchBox" class="search-input" placeholder="Search 11+ business calculators & tools..." onkeyup="filterCards()">
+      <button id="installBtn" class="install-btn" onclick="triggerInstall()">Download App</button>
+    </div>
+
+    <div class="content">
+      <div class="banner">
+        <h1>All-in-One Business, Finance &amp; Marketing Suite</h1>
+        <p>Free browser-based calculators and generators built for founders, e-commerce sellers, and digital marketers worldwide.</p>
+      </div>
+
+      <!-- Custom App Builder Panel -->
+      <div id="builderPanel" class="panel">
+        <h2>Create Your Own Custom Calculator App</h2>
+        <p style="color:var(--muted); font-size:0.9rem;">Add a custom calculator card directly to your dashboard.</p>
+        <div class="form-row">
+          <input type="text" id="cTitle" class="field" placeholder="App Name (e.g., Discount Calculator)">
+          <input type="text" id="cCat" class="field" placeholder="Category (e.g., Retail)">
+          <input type="text" id="cDesc" class="field" placeholder="Short description">
+        </div>
+        <button class="install-btn" onclick="addCustomCard()">Save App to Dashboard</button>
+      </div>
+
+      <!-- Legal Info Panels -->
+      <div id="aboutPanel" class="panel">
+        <h2>About QuickBizCalc</h2>
+        <p style="color:var(--muted); margin-top:8px;">Founded by <strong>Rajput Dushyant</strong>, QuickBizCalc provides free, privacy-first financial calculators and business utilities. All calculations run locally in your browser.</p>
+      </div>
+      <div id="contactPanel" class="panel">
+        <h2>Contact Us</h2>
+        <p style="color:var(--muted); margin-top:8px;">For business inquiries, feedback, or custom web tools, email <strong>dkraj7146@gmail.com</strong>.</p>
+      </div>
+      <div id="privacyPanel" class="panel">
+        <h2>Privacy Policy &amp; Disclaimer</h2>
+        <p style="color:var(--muted); margin-top:8px;">We do not store your financial inputs on any server. Third-party ad networks like Google AdSense may use cookies to serve relevant ads. Calculations are for informational purposes only.</p>
+      </div>
+
+      <div class="pills">
+        <button class="pill active" onclick="filterCat('all', this)">All Tools (11)</button>
+        <button class="pill" onclick="filterCat('finance', this)">Finance &amp; Tax</button>
+        <button class="pill" onclick="filterCat('marketing', this)">Marketing &amp; SEO</button>
+        <button class="pill" onclick="filterCat('generator', this)">Generators &amp; Legal</button>
+      </div>
+
+      <div class="grid" id="toolGrid">
+        <a href="profit-margin-calculator.html" class="card" data-cat="finance" data-keys="profit margin markup pricing ecommerce">
+          <div><span class="badge">Finance &amp; Pricing</span><h2>Profit Margin &amp; Markup Calculator</h2><p>Calculate gross profit margin, markup percentage, and net profit per unit.</p></div>
+          <span class="go">Open Tool &rarr;</span>
+        </a>
+
+        <a href="stripe-paypal-fee-calculator.html" class="card" data-cat="finance" data-keys="stripe paypal fee processing gateway">
+          <div><span class="badge">Payments</span><h2>Stripe &amp; PayPal Fee Calculator</h2><p>Calculate exact payment gateway fees and reverse-calculate client invoice charges.</p></div>
+          <span class="go">Open Tool &rarr;</span>
+        </a>
+
+        <a href="roas-cpc-calculator.html" class="card" data-cat="marketing" data-keys="roas cpc facebook google ads marketing">
+          <div><span class="badge">Paid Ads</span><h2>ROAS &amp; Ad Campaign Calculator</h2><p>Measure Return on Ad Spend (ROAS), Cost Per Click (CPC), and campaign profit.</p></div>
+          <span class="go">Open Tool &rarr;</span>
+        </a>
+
+        <a href="vat-sales-tax-calculator.html" class="card" data-cat="finance" data-keys="vat sales tax us uk eu inclusive exclusive">
+          <div><span class="badge">Tax &amp; Accounting</span><h2>US Sales Tax &amp; VAT Calculator</h2><p>Add or remove US Sales Tax, UK VAT (20%), or EU VAT from net and gross prices.</p></div>
+          <span class="go">Open Tool &rarr;</span>
+        </a>
+
+        <a href="loan-emi-calculator.html" class="card" data-cat="finance" data-keys="loan emi interest business finance equipment">
+          <div><span class="badge">Business Finance</span><h2>Business Loan &amp; EMI Calculator</h2><p>Estimate monthly loan payments, total interest cost, and total repayment.</p></div>
+          <span class="go">Open Tool &rarr;</span>
+        </a>
+
+        <a href="break-even-calculator.html" class="card" data-cat="finance" data-keys="break even fixed variable cost units">
+          <div><span class="badge">Strategy</span><h2>Break-Even Point Calculator</h2><p>Find how many units or revenue dollars you need to cover fixed and variable costs.</p></div>
+          <span class="go">Open Tool &rarr;</span>
+        </a>
+
+        <a href="hourly-to-salary-calculator.html" class="card" data-cat="finance" data-keys="hourly salary wage paycheck annual">
+          <div><span class="badge">Payroll</span><h2>Hourly to Salary Calculator</h2><p>Convert US/UK hourly wages into annual, monthly, bi-weekly, and weekly pay.</p></div>
+          <span class="go">Open Tool &rarr;</span>
+        </a>
+
+        <a href="invoice-generator.html" class="card" data-cat="generator" data-keys="invoice pdf billing receipt client">
+          <div><span class="badge">Billing</span><h2>Free PDF Invoice Generator</h2><p>Create itemized client invoices with tax and download a print-ready PDF.</p></div>
+          <span class="go">Open Tool &rarr;</span>
+        </a>
+
+        <a href="google-review-qr-generator.html" class="card" data-cat="marketing" data-keys="google review link qr code local seo">
+          <div><span class="badge">Local SEO</span><h2>Google Review Link &amp; QR Generator</h2><p>Generate a 1-click Google review link and printable QR code for customers.</p></div>
+          <span class="go">Open Tool &rarr;</span>
+        </a>
+
+        <a href="utm-link-builder.html" class="card" data-cat="marketing" data-keys="utm link builder google analytics campaign">
+          <div><span class="badge">Analytics</span><h2>Campaign UTM Link Builder</h2><p>Build trackable UTM URLs for Google Analytics, email, and social media ads.</p></div>
+          <span class="go">Open Tool &rarr;</span>
+        </a>
+
+        <a href="privacy-policy-generator.html" class="card" data-cat="generator" data-keys="privacy policy gdpr adsense legal">
+          <div><span class="badge">Compliance</span><h2>Website Privacy Policy Generator</h2><p>Generate a GDPR &amp; AdSense-compliant Privacy Policy for your website or store.</p></div>
+          <span class="go">Open Tool &rarr;</span>
+        </a>
+      </div>
+    </div>
+
+    <footer>
+      <div style="margin-bottom:8px;">
+        <a onclick="togglePanel('aboutPanel')">About Us</a>
+        <a onclick="togglePanel('contactPanel')">Contact</a>
+        <a onclick="togglePanel('privacyPanel')">Privacy Policy &amp; Disclaimer</a>
+      </div>
+      <p>&copy; 2026 QuickBizCalc by Rajput Dushyant. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+      } else {
+        alert('To install this app: Open browser menu (3 dots or Share icon) and tap "Add to Home Screen" or "Install App".');
+      }
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    function showMain() {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    }
+
+    function togglePanel(id) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.contains('active');
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      if (!isOpen) el.classList.add('active');
+    }
+
+    function filterCards() {
+      const q = document.getElementById('searchBox').value.toLowerCase();
+      document.querySelectorAll('#toolGrid .card').forEach(c => {
+        const txt = c.innerText.toLowerCase() + ' ' + (c.getAttribute('data-keys') || '');
+        c.style.display = txt.includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    function filterCat(cat, btn) {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#toolGrid .card').forEach(c => {
+        c.style.display = (cat === 'all' || c.getAttribute('data-cat') === cat) ? 'flex' : 'none';
+      });
+    }
+
+    function addCustomCard() {
+      const title = document.getElementById('cTitle').value.trim();
+      const cat = document.getElementById('cCat').value.trim() || 'Custom';
+      const desc = document.getElementById('cDesc').value.trim() || 'Custom business utility tool.';
+      if (!title) return alert('Please enter an App Name');
+      const grid = document.getElementById('toolGrid');
+      const a = document.createElement('a');
+      a.className = 'card';
+      a.href = '#';
+      a.innerHTML = `<div><span class="badge">${cat}</span><h2>${title}</h2><p>${desc}</p></div><span class="go">Custom App &rarr;</span>`;
+      grid.prepend(a);
+      document.getElementById('cTitle').value = '';
+      document.getElementById('cDesc').value = '';
+      togglePanel('builderPanel');
+    }
+  </script>
+</body>
+</html>

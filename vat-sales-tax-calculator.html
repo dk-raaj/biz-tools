@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US Sales Tax & UK/EU VAT Calculator — Free Online Tax Tool</title>
+  <meta name="description" content="Calculate US Sales Tax, UK VAT (20%), or EU VAT inclusive and exclusive prices instantly. Built for e-commerce sellers, freelancers, and small businesses.">
+  <link rel="canonical" href="https://biz.alltypesmarttool.com/vat-sales-tax-calculator.html">
+  <style>
+    :root { --primary: #0f766e; --primary-dark: #115e59; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.65; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 15px 24px; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.35rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .logo span { color: var(--text); }
+    .container { max-width: 840px; margin: 32px auto 60px; padding: 0 20px; }
+    .back { display: inline-block; margin-bottom: 16px; color: var(--primary); text-decoration: none; font-weight: 600; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
+    h1 { font-size: 1.85rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 1rem; }
+    .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; background: #f0fdfa; border: 1px solid #ccfbf1; padding: 18px; border-radius: 10px; }
+    .res span { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .res strong { font-size: 1.4rem; color: var(--primary-dark); }
+    .seo { margin-top: 32px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 26px; }
+    .seo h2 { font-size: 1.25rem; margin: 16px 0 8px; }
+    .seo p { color: var(--muted); margin-bottom: 12px; }
+    footer { text-align: center; padding: 28px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">QuickBiz<span>Calc</span></a>
+      <a href="index.html" style="color:#475569; text-decoration:none; font-weight:600;">All Tools</a>
+    </div>
+  </header>
+  <main class="container">
+    <a href="index.html" class="back">&larr; Back to All Business Tools</a>
+    <div class="card">
+      <h1>US Sales Tax &amp; VAT Calculator</h1>
+      <p class="sub">Add or remove US Sales Tax, UK VAT (20%), or EU VAT from any net or gross price.</p>
+      <div class="grid">
+        <div>
+          <label>Amount ($ / &pound; / &euro;)</label>
+          <input type="number" id="amt" value="250" oninput="calcTax()">
+        </div>
+        <div>
+          <label>Tax / VAT Rate (%)</label>
+          <input type="number" id="rate" value="20" step="0.1" oninput="calcTax()">
+        </div>
+        <div>
+          <label>Calculation Type</label>
+          <select id="mode" onchange="calcTax()">
+            <option value="add">Add Tax (Net to Gross)</option>
+            <option value="remove">Remove Tax (Gross to Net)</option>
+          </select>
+        </div>
+      </div>
+      <div class="results">
+        <div class="res"><span>Net Amount (Excl. Tax)</span><strong id="netOut">$250.00</strong></div>
+        <div class="res"><span>Tax / VAT Amount</span><strong id="taxOut">$50.00</strong></div>
+        <div class="res"><span>Gross Total (Incl. Tax)</span><strong id="grossOut">$300.00</strong></div>
+      </div>
+    </div>
+    <article class="seo">
+      <h2>How to Calculate VAT and US Sales Tax</h2>
+      <p>Whether you are issuing an invoice in the United States, United Kingdom, or European Union, knowing both net and tax-inclusive figures prevents pricing errors.</p>
+      <h2>Adding vs. Removing Tax</h2>
+      <p><strong>Adding Tax:</strong> Multiply the net price by <code>(1 + Tax Rate / 100)</code>. <strong>Removing Tax:</strong> Divide the gross price by <code>(1 + Tax Rate / 100)</code> to extract the original net revenue.</p>
+    </article>
+  </main>
+  <footer>&copy; 2026 QuickBizCalc by Rajput Dushyant. All rights reserved.</footer>
+  <script>
+    function calcTax() {
+      const amt = parseFloat(document.getElementById('amt').value) || 0;
+      const rate = parseFloat(document.getElementById('rate').value) || 0;
+      const mode = document.getElementById('mode').value;
+      let net = 0, tax = 0, gross = 0;
+      if (mode === 'add') {
+        net = amt;
+        tax = amt * (rate / 100);
+        gross = net + tax;
+      } else {
+        gross = amt;
+        net = amt / (1 + (rate / 100));
+        tax = gross - net;
+      }
+      document.getElementById('netOut').innerText = '$' + net.toFixed(2);
+      document.getElementById('taxOut').innerText = '$' + tax.toFixed(2);
+      document.getElementById('grossOut').innerText = '$' + gross.toFixed(2);
+    }
+  </script>
+</body>
+</html>
