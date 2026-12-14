@@ -60,10 +60,17 @@
       <div><span>Charge to Receive Target</span><strong id="r3">$103.30</strong></div>
     </div>
     </div>
-    <article class="seo"><h2>How Stripe and PayPal Fees Are Calculated</h2>
-    <p>Standard US card transactions through Stripe charge <strong>2.9% + $0.30</strong> per successful charge, while PayPal commercial transactions typically charge <strong>3.49% + $0.49</strong>.</p>
-    <h2>How to Pass Processing Fees to Clients</h2>
-    <p>Use the <strong>Charge to Receive Target</strong> figure on your client invoice whenever you want your net payout after fees to equal your exact service rate.</p></article>
+    <article class="seo">
+  <h2>How to Calculate Stripe &amp; PayPal Transaction Fees</h2>
+  <p>Online payment gateways deduct a processing fee from every customer transaction, which can quietly reduce your profit margins. Our Stripe &amp; PayPal Fee Calculator lets freelancers, SaaS founders, and online stores see exact fee deductions and net payouts before sending an invoice.</p>
+  <h2>Standard Fee Calculation &amp; Reverse Billing</h2>
+  <p>Standard domestic card transactions typically charge <strong>2.9% + $0.30</strong> per transaction (rates may vary for international cards or currency conversion). Enter the invoice amount to view:</p>
+  <p><strong>Total Processing Fee:</strong> The exact fee deducted by Stripe or PayPal.</p>
+  <p><strong>Net Amount Received:</strong> The final amount deposited into your bank account.</p>
+  <p><strong>Amount to Ask For (Reverse Calculation):</strong> The exact amount you should charge a client so that you receive your full target amount after fees.</p>
+  <p>All calculations run directly in your browser without storing any financial data.</p>
+    </article>
+    
   </main>
   <footer>&copy; 2026 QuickBizCalc by Rajput Dushyant. All rights reserved.</footer>
   <script>function calc(){const a=parseFloat(document.getElementById('a').value)||0,[pct,fix]=document.getElementById('r').value.split(',').map(Number),fee=a>0?(a*(pct/100))+fix:0,net=Math.max(0,a-fee),ask=a>0?(a+fix)/(1-(pct/100)):0;document.getElementById('r1').innerText='$'+fee.toFixed(2);document.getElementById('r2').innerText='$'+net.toFixed(2);document.getElementById('r3').innerText='$'+ask.toFixed(2);}</script>
