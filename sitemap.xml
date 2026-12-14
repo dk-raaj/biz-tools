@@ -1,63 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
+<urlset xmlns="http://sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://alltypesmarttool.com</loc>
+    <loc>https://biz.alltypesmarttool.com/profit-margin.html</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://alltypesmarttool.com</loc>
+    <loc>https://biz.alltypesmarttool.com/stripe-paypal-fee.html</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://alltypesmarttool.com</loc>
+    <loc>https://biz.alltypesmarttool.com/roas-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://alltypesmarttool.com</loc>
+    <loc>https://biz.alltypesmarttool.com/sales-tax-vat.html</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://alltypesmarttool.com</loc>
+    <loc>https://biz.alltypesmarttool.com/business-loan-emi.html</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://alltypesmarttool.com</loc>
+    <loc>https://biz.alltypesmarttool.com/break-even-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://alltypesmarttool.com</loc>
+    <loc>https://biz.alltypesmarttool.com/pdf-invoice.html</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://alltypesmarttool.com</loc>
+    <loc>https://biz.alltypesmarttool.com/gst-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://alltypesmarttool.com</loc>
+    <loc>https://biz.alltypesmarttool.com/discount-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://alltypesmarttool.com</loc>
+    <loc>https://biz.alltypesmarttool.com/currency-converter.html</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://alltypesmarttool.com</loc>
+    <loc>https://biz.alltypesmarttool.com/compound-interest.html
+    </loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://alltypesmarttool.com</loc>
+    <loc>https://biz.alltypesmarttool.com</loc>
     <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
+    <priority>1.0</priority>
   </url>
 </urlset>
