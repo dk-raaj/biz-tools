@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alltypesmarttool-v3';
+const CACHE_NAME = 'biz.alltypesmarttool-v3';
 const ASSETS = [
   './',
   './index.html',
