@@ -91,9 +91,17 @@
       </div>
     </article>
   </main>
-  <footer>
-    <p>&copy; 2026 BizTools Hub by Rajput Dushyant &bull; <a href="index.html" style="color:var(--primary);text-decoration:none;">Home</a></p>
+    <footer>
+    <div style="margin-bottom:8px;">
+      <a href="index.html" style="color:#0f766e; text-decoration:none; margin:0 8px;">Home</a> |
+      <a href="about.html" style="color:#0f766e; text-decoration:none; margin:0 8px;">About Us</a> |
+      <a href="privacy.html" style="color:#0f766e; text-decoration:none; margin:0 8px;">Privacy Policy</a> |
+      <a href="terms.html" style="color:#0f766e; text-decoration:none; margin:0 8px;">Terms &amp; Conditions</a> |
+      <a href="contact.html" style="color:#0f766e; text-decoration:none; margin:0 8px;">Contact Us</a>
+    </div>
+    <p>&copy; 2026 QuickBizCalc by Rajput Dushyant. All rights reserved.</p>
   </footer>
+
   <script>document.getElementById('invDate').valueAsDate = new Date();
     function addRow(){ const tr=document.createElement('tr'); tr.innerHTML='<td style="padding:8px;"><input type="text" placeholder="Service description"></td><td style="padding:8px;"><input type="number" value="1" oninput="calcInv()"></td><td style="padding:8px;"><input type="number" value="100" oninput="calcInv()"></td><td class="rt" style="padding:8px;font-weight:700;">$100.00</td>'; document.querySelector('#invTbl tbody').appendChild(tr); calcInv(); }
     function calcInv(){ let sub=0; document.querySelectorAll('#invTbl tbody tr').forEach(r=>{ const inp=r.querySelectorAll('input'); const t=(parseFloat(inp[1].value)||0)*(parseFloat(inp[2].value)||0); r.querySelector('.rt').innerText='$'+t.toFixed(2); sub+=t; }); const tax=parseFloat(document.getElementById('invTax').value)||0; document.getElementById('invTot').innerText='$'+(sub+(sub*tax/100)).toFixed(2); }</script>
