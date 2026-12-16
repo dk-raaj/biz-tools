@@ -60,4 +60,25 @@
     <lastmod>2026-12-14</lastmod>
     <priority>1.0</priority>
   </url>
+    <url>
+    <loc>https://biz.alltypesmarttool.com/about.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://biz.alltypesmarttool.com/contact.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://biz.alltypesmarttool.com/privacy.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://biz.alltypesmarttool.com/terms.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+  </url>
+  
 </urlset>
